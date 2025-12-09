@@ -1,0 +1,47 @@
+<odoo>
+  <data noupdate="1">
+
+    <!-- Default: open external site directly -->
+    <record id="action_linknet_ext" model="ir.actions.act_url">
+      <field name="name">Linknet</field>
+      <field name="type">ir.actions.act_url</field>
+      <field name="url">https://demo-linknet.vercel.app</field>
+      <field name="target">self</field>
+    </record>
+
+    <menuitem id="menu_linknet_ext"
+              name="Linknet"
+              action="action_linknet_ext"
+              sequence="5"
+              web_icon="linknet_redirect_v4,static/description/icon_app.png"/>
+
+    <!-- Optional: menu to go through our Odoo route (SSO) -->
+    <record id="action_linknet_sso" model="ir.actions.act_url">
+      <field name="name">Linknet (SSO)</field>
+      <field name="type">ir.actions.act_url</field>
+      <field name="url">/linknet/sso</field>
+      <field name="target">self</field>
+    </record>
+
+    <menuitem id="menu_linknet_sso"
+              name="Linknet (SSO)"
+              parent="menu_linknet_ext"
+              sequence="10"
+              action="action_linknet_sso"/>
+
+    <!-- Optional: menu to attempt auto-post credentials -->
+    <record id="action_linknet_autopost" model="ir.actions.act_url">
+      <field name="name">Linknet (Auto Login Demo)</field>
+      <field name="type">ir.actions.act_url</field>
+      <field name="url">/linknet/autopost</field>
+      <field name="target">self</field>
+    </record>
+
+    <menuitem id="menu_linknet_autopost"
+              name="Linknet (Auto Login Demo)"
+              parent="menu_linknet_ext"
+              sequence="20"
+              action="action_linknet_autopost"/>
+
+  </data>
+</odoo>
